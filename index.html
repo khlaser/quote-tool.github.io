@@ -1532,7 +1532,7 @@
                                 <div style="display: flex; gap: 15px;">
                                     <div class="form-group" style="flex: 1;">
                                         <label for="exchangeRate">汇率 (1 USD = ? CNY)</label>
-                                        <input type="number" id="exchangeRate" step="0.01" min="0" value="6.66">
+                                        <input type="number" id="exchangeRate" step="0.01" min="0" value="6.6">
                                     </div>
                                     <div class="form-group" style="flex: 1;">
                                         <label for="serviceFeeRate">手续费 (%)</label>
@@ -1960,7 +1960,7 @@
         </div>
         
         <footer>
-            <p>© 2026 KH Laser 报价系统 | 版本 2.9.0</p>
+            <p>© 2026 KH Laser 报价系统 | 版本 2.9.1</p>
         </footer>
     </div>
 
@@ -2344,11 +2344,16 @@
             { id: 'dual', name: 'Dual Platform', upcharge: 0 } // 加价根据机器型号动态计算
         ];
 
+        // 各机器型号的默认工作台（未指定时默认蜂窝平台）
+        const DEFAULT_PLATFORM_BY_MODEL_PREFIX = {
+            '1325': 'blade'
+        };
+
         // 双平台加价规则（根据机器型号前缀匹配）
         const DUAL_PLATFORM_PRICES = {
             '5030': 100, '6040': 120, '7050': 150, '9060': 200,
             '1060': 250, '1080': 300, '1390': 350, '1490': 400,
-            '1610': 450, '1325': 1000,
+            '1610': 450, '1325': 1000, '1810': 500,
             '1410': 400, '1290': 350, '1310': 400
         };
 
@@ -2606,93 +2611,6 @@
   { "id": "kh246", "name": "KH-LT40", "price": 250, "priceTier2": 270, "priceTier3": 280 },
   { "id": "kh247", "name": "KH-LT50", "price": 260, "priceTier2": 280, "priceTier3": 290 },
   { "id": "kh248", "name": "KH-LT60", "price": 390, "priceTier2": 410, "priceTier3": 430 },
-  { "id": "kh249", "name": "5030/6040支架", "price": 190, "priceTier2": 190, "priceTier3": 190 },
-  { "id": "kh250", "name": "7050支架", "price": 250, "priceTier2": 250, "priceTier3": 250 },
-  { "id": "kh251", "name": "9060/1060支架", "price": 370, "priceTier2": 370, "priceTier3": 370 },
-  { "id": "kh252", "name": "1080支架", "price": 420, "priceTier2": 420, "priceTier3": 420 },
-  { "id": "kh253", "name": "1490/1310支架", "price": 500, "priceTier2": 500, "priceTier3": 500 },
-  { "id": "kh264", "name": "双头100/130W", "price": 2500, "priceTier2": 2500, "priceTier3": 2500 },
-  { "id": "kh265", "name": "双头150W", "price": 3000, "priceTier2": 3000, "priceTier3": 3000 },
-  { "id": "kh266", "name": "双头200W", "price": 5000, "priceTier2": 5000, "priceTier3": 5000 },
-  { "id": "kh267", "name": "双头300W", "price": 7500, "priceTier2": 7500, "priceTier3": 7500 },
-  { "id": "kh268", "name": "雕刻机-卡盘旋转轴(普通57两相电机)", "price": 720, "priceTier2": 770, "priceTier3": 870 },
-  { "id": "kh269", "name": "雕刻机-卡盘旋转轴(雷赛三相电机)", "price": 770, "priceTier2": 830, "priceTier3": 930 },
-  { "id": "kh270", "name": "雕刻机-铝棒旋转轴(42电机)", "price": 400, "priceTier2": 430, "priceTier3": 480 },
-  { "id": "kh271", "name": "雕刻机-铝棒旋转轴(普通57两相电机)", "price": 410, "priceTier2": 440, "priceTier3": 500 },
-  { "id": "kh272", "name": "雕刻机-四轮旋转轴(普通57两相电机)", "price": 770, "priceTier2": 830, "priceTier3": 924 },
-  { "id": "kh273", "name": "雕刻机-四轮旋转轴(雷赛三相57电机)", "price": 820, "priceTier2": 880, "priceTier3": 990 },
-  { "id": "kh274", "name": "刻章机-铝棒旋转轴(42电机)", "price": 400, "priceTier2": 430, "priceTier3": 480 },
-  { "id": "kh275", "name": "打标机-D80卡盘旋转轴(雷赛两相驱动、普通电机)", "price": 720, "priceTier2": 770, "priceTier3": 870 },
-  { "id": "kh276", "name": "打标机-四轮旋转轴(雷赛两相驱动、普通电机)", "price": 870, "priceTier2": 930, "priceTier3": 1050 },
-  { "id": "kh277", "name": "打标机-大戒指旋转轴(雷赛两相驱动、普通电机)", "price": 720, "priceTier2": 770, "priceTier3": 870 },
-  { "id": "kh278", "name": "打标机-大戒指旋转轴(雷赛三相驱动电机)", "price": 970, "priceTier2": 1040, "priceTier3": 1170 },
-  { "id": "kh279", "name": "打标机-小戒指旋转轴(雷赛两相驱动、普通电机)", "price": 640, "priceTier2": 690, "priceTier3": 770 },
-  { "id": "kh280", "name": "打标机-打笔转盘旋转轴(雷赛两相驱动、普通电机)", "price": 1630, "priceTier2": 1750, "priceTier3": 1960 },
-  { "id": "kh281", "name": "打标机-小铝棒旋转轴(雷赛两相驱动、普通电机)", "price": 590, "priceTier2": 631, "priceTier3": 708 },
-  { "id": "kh282", "name": "打标机-D160卡盘旋转轴(雷赛两相驱动、普通电机)", "price": 2000, "priceTier2": 2150, "priceTier3": 2400 },
-  { "id": "kh283", "name": "打标机打标机锡箔纸夹具(小号)(南方)", "price": 410, "priceTier2": 440, "priceTier3": 500 },
-  { "id": "kh284", "name": "打标机打标机锡箔纸夹具(大号)(聊城)", "price": 600, "priceTier2": 830, "priceTier3": 930 },
-  { "id": "kh285", "name": "打标机锡箔纸夹具(小号)(聊城)", "price": 360, "priceTier2": 400, "priceTier3": 440 },
-  { "id": "kh286", "name": "打标机二维工作台", "price": 620, "priceTier2": 642, "priceTier3": 720 },
-  { "id": "kh287", "name": "打标机三维工作台", "price": 800, "priceTier2": 860, "priceTier3": 960 },
-  { "id": "kh288", "name": "打标机一维工作台", "price": 510, "priceTier2": 550, "priceTier3": 620 },
-  { "id": "kh289", "name": "汉双场镜70*70", "price": 210, "priceTier2": 230, "priceTier3": 260 },
-  { "id": "kh290", "name": "汉双场镜110/150/175/200", "price": 230, "priceTier2": 250, "priceTier3": 280 },
-  { "id": "kh291", "name": "汉双场镜300", "price": 410, "priceTier2": 440, "priceTier3": 500 },
-  { "id": "kh292", "name": "汉双场镜400", "price": 660, "priceTier2": 710, "priceTier3": 800 },
-  { "id": "kh293", "name": "南京波长场镜70", "price": 260, "priceTier2": 280, "priceTier3": 320 },
-  { "id": "kh294", "name": "南京波长场镜110/150/175/200", "price": 280, "priceTier2": 300, "priceTier3": 340 },
-  { "id": "kh295", "name": "南京波长场镜300", "price": 1370, "priceTier2": 1470, "priceTier3": 1650 },
-  { "id": "kh296", "name": "金海创SG7210光纤振镜", "price": 2740, "priceTier2": 2940, "priceTier3": 3300 },
-  { "id": "kh297", "name": "金海创RC1001光纤振镜", "price": 870, "priceTier2": 930, "priceTier3": 1050 },
-  { "id": "kh298", "name": "金海创RC1001光纤振镜(石英)", "price": 1000, "priceTier2": 1070, "priceTier3": 1200 },
-  { "id": "kh299", "name": "金海创RC7110光纤振镜", "price": 1170, "priceTier2": 1260, "priceTier3": 1410 },
-  { "id": "kh300", "name": "金海创SG7110光纤振镜", "price": 1270, "priceTier2": 1360, "priceTier3": 1530 },
-  { "id": "kh301", "name": "金海创SG7110光纤振镜(石英)", "price": 1400, "priceTier2": 1500, "priceTier3": 1680 },
-  { "id": "kh302", "name": "金海创AF2206光纤振镜(自动对焦)", "price": 3050, "priceTier2": 3270, "priceTier3": 3660 },
-  { "id": "kh303", "name": "金海创AF7110光纤振镜(自动对焦)", "price": 3710, "priceTier2": 3970, "priceTier3": 4460 },
-  { "id": "kh304", "name": "12透镜", "price": 40, "priceTier2": 43, "priceTier3": 48 },
-  { "id": "kh305", "name": "18透镜", "price": 80, "priceTier2": 86, "priceTier3": 96 },
-  { "id": "kh306", "name": "20透镜（进口材料）", "price": 70, "priceTier2": 75, "priceTier3": 84 },
-  { "id": "kh307", "name": "25透镜（进口材料）", "price": 230, "priceTier2": 246, "priceTier3": 276 },
-  { "id": "kh308", "name": "（贰陆）20透镜（进口）", "price": 170, "priceTier2": 182, "priceTier3": 204 },
-  { "id": "kh309", "name": "20反镜", "price": 20, "priceTier2": 21, "priceTier3": 24 },
-  { "id": "kh310", "name": "25反镜", "price": 35, "priceTier2": 37, "priceTier3": 42 },
-  { "id": "kh317", "name": "40W激光电源", "price": 145, "priceTier2": 155, "priceTier3": 174 },
-  { "id": "kh318", "name": "50W激光电源", "price": 150, "priceTier2": 161, "priceTier3": 180 },
-  { "id": "kh319", "name": "60W激光电源", "price": 280, "priceTier2": 300, "priceTier3": 336 },
-  { "id": "kh320", "name": "60W激光电源（液晶）", "price": 330, "priceTier2": 353, "priceTier3": 396 },
-  { "id": "kh321", "name": "80W激光电源", "price": 290, "priceTier2": 310, "priceTier3": 348 },
-  { "id": "kh322", "name": "80W激光电源（液晶）", "price": 340, "priceTier2": 364, "priceTier3": 408 },
-  { "id": "kh323", "name": "100W激光电源", "price": 380, "priceTier2": 407, "priceTier3": 456 },
-  { "id": "kh324", "name": "100W激光电源（液晶）", "price": 430, "priceTier2": 460, "priceTier3": 516 },
-  { "id": "kh325", "name": "100W激光电源（隔离）（折叠管、双拼管、多高压端）", "price": 480, "priceTier2": 514, "priceTier3": 576 },
-  { "id": "kh326", "name": "150W激光电源", "price": 600, "priceTier2": 642, "priceTier3": 720 },
-  { "id": "kh327", "name": "150W激光电源（液晶）", "price": 650, "priceTier2": 696, "priceTier3": 780 },
-  { "id": "kh356", "name": "小57步进电机", "price": 90, "priceTier2": 97, "priceTier3": 108 },
-  { "id": "kh370", "name": "睿达无线操作手柄BWK301R", "price": 730, "priceTier2": 781, "priceTier3": 876 },
-  { "id": "kh380", "name": "003气泵", "price": 110, "priceTier2": 118, "priceTier3": 132 },
-  { "id": "kh381", "name": "004气泵", "price": 130, "priceTier2": 139, "priceTier3": 156 },
-  { "id": "kh382", "name": "005气泵", "price": 160, "priceTier2": 171, "priceTier3": 192 },
-  { "id": "kh383", "name": "006气泵", "price": 170, "priceTier2": 182, "priceTier3": 204 },
-  { "id": "kh384", "name": "008/009气泵", "price": 270, "priceTier2": 289, "priceTier3": 324 },
-  { "id": "kh385", "name": "012气泵", "price": 315, "priceTier2": 338, "priceTier3": 378 },
-  { "id": "kh386", "name": "016气泵", "price": 395, "priceTier2": 423, "priceTier3": 474 },
-  { "id": "kh391", "name": "小激光头", "price": 100, "priceTier2": 110, "priceTier3": 120 },
-  { "id": "kh392", "name": "大激光头", "price": 200, "priceTier2": 220, "priceTier3": 240 },
-  { "id": "kh393", "name": "台式电脑", "price": 2400, "priceTier2": 0, "priceTier3": 0 },
-  { "id": "kh394", "name": "一体机电脑", "price": 3000, "priceTier2": 0, "priceTier3": 0 },
-  { "id": "kh409", "name": "750漏斗", "price": 150, "priceTier2": 161, "priceTier3": 180 },
-  { "id": "kh410", "name": "960漏斗", "price": 170, "priceTier2": 182, "priceTier3": 204 },
-  { "id": "kh411", "name": "1390漏斗", "price": 200, "priceTier2": 214, "priceTier3": 240 },
-  { "id": "kh412", "name": "1490漏斗", "price": 220, "priceTier2": 235, "priceTier3": 264 },
-  { "id": "kh413", "name": "1610漏斗", "price": 300, "priceTier2": 321, "priceTier3": 360 },
-  { "id": "kh414", "name": "1810漏斗", "price": 400, "priceTier2": 428, "priceTier3": 480 },
-  { "id": "kh415", "name": "110v250w风机", "price": 270, "priceTier2": 289, "priceTier3": 324 },
-  { "id": "kh416", "name": "110v550w风机", "price": 340, "priceTier2": 364, "priceTier3": 408 },
-  { "id": "kh417", "name": "220v250w风机", "price": 195, "priceTier2": 209, "priceTier3": 234 },
-  { "id": "kh418", "name": "220v550w风机", "price": 245, "priceTier2": 262, "priceTier3": 294 },
-  { "id": "kh419", "name": "220v750w风机", "price": 300, "priceTier2": 321, "priceTier3": 360 }
                     // ... 保持原有其他配件数据不变
                 ]
             }
@@ -2768,7 +2686,7 @@
  7. High quality 101.6mm Focus Lens
  8.Plywood Box packaging
  9.Wokring area 1300*2500mm
- 10.Blade platform
+ 10.{platform}
  11.{fan} Exhaust fan and {airPump} air pump
  ======================
  Total price: {totalUSD}`,
@@ -2792,7 +2710,7 @@
             }
         ];
 
-        const DEFAULT_EXCHANGE_RATE = 6.7;
+        const DEFAULT_EXCHANGE_RATE = 6.6;
         const DEFAULT_SERVICE_FEE_RATE = 0.03;   // 3%
 
         // ==================== 内置数据区域结束 ====================
@@ -2802,7 +2720,7 @@
             // ==================== DataModule ====================
             const DataModule = {
                 data: {
-                    exchangeRate: 6.7,
+                    exchangeRate: DEFAULT_EXCHANGE_RATE,
                     serviceFeeRate: DEFAULT_SERVICE_FEE_RATE,
                     machines: [],
                     products: {
@@ -4425,10 +4343,11 @@
 
                     optionsDiv.appendChild(btnGroup);
 
-                    // 如果没有选中的，则默认选中蜂窝平台（upcharge === 0）
+                    // 如果没有选中的，则按机型选择默认工作台（如 1325C 默认 Blade，其余默认蜂窝平台）
                     let currentId = currentQuote.selectedPlatformId;
                     if (!currentId) {
-                        const defaultOption = PLATFORM_OPTIONS.find(opt => opt.id === 'honeycomb');
+                        const defaultId = DEFAULT_PLATFORM_BY_MODEL_PREFIX[getModelPrefix(model)] || 'honeycomb';
+                        const defaultOption = PLATFORM_OPTIONS.find(opt => opt.id === defaultId);
                         if (defaultOption) {
                             currentId = defaultOption.id;
                             const defaultUpcharge = (defaultOption.id === 'dual') ? dualPrice : defaultOption.upcharge;

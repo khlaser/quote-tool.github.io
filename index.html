@@ -1,4 +1,4 @@
-﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿<!DOCTYPE html>
+﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
@@ -1649,7 +1649,7 @@
         </div>
         
         <footer>
-            <p>© 2026 KH Laser 报价系统 | 版本 <span id="appVersion">2.9.22</span></p>
+            <p>© 2026 KH Laser 报价系统 | 版本 <span id="appVersion">2.9.23</span></p>
         </footer>
     </div>
 
@@ -2451,7 +2451,7 @@
         // 必须同时更新此版本号，用户刷新页面才会自动加载新数据。
         // 用户的汇率和手续费设置不受影响，始终保留。
         // 页脚显示的版本号由此处自动同步，无需另外修改 HTML。
-        const DATA_VERSION = '2.9.22';
+        const DATA_VERSION = '2.9.23';
         const DEFAULT_EXCHANGE_RATE = 6.6;
         const DEFAULT_SERVICE_FEE_RATE = 0.03;   // 3%
 
@@ -2903,6 +2903,15 @@
             };
             
             // ==================== QuoteModule ====================
+            // 样式中文名 → 英文名映射（仅用于报价输出；数据层与筛选保持中文，缺失时回退原值）
+            const STYLE_EN_MAP = {
+                '分体式': 'Split-Type',
+                '柜式': 'Cabinet-Type',
+                '一体式A': 'All-in-One A',
+                '一体式B': 'All-in-One B',
+                '一体式(纸箱)': 'All-in-One (Carton)',
+                '壁挂式': 'Wall-Mounted'
+            };
             const QuoteModule = {
                 getPriceByTier(product, priceSource) {
                     return CalculationEngine.getPriceByTier(product, priceSource);
@@ -2928,13 +2937,14 @@
                         // 功率参数
                         let machinePower = quoteData.selectedPower || '';
 
-                        // 组装样式（打标机 Fiber 系列）
+                        // 组装样式（Fiber/UV/Co2 RF 系列），输出时转为英文
                         let style = '';
                         if (quoteData.selectedStyle) {
                             style = quoteData.selectedStyle;
                         } else if (quoteData.selectedMachine && quoteData.selectedMachine.style) {
                             style = quoteData.selectedMachine.style;
                         }
+                        style = STYLE_EN_MAP[style] || style;
                         
                         // 打包尺寸
                         let packingSize = '-';

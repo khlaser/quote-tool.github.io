@@ -119,28 +119,6 @@
             font-size: 2rem;
         }
         
-        .header-actions {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        
-        .settings-btn {
-            background: none;
-            border: 1px solid var(--gray-300);
-            border-radius: 8px;
-            padding: 8px 16px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            transition: all 0.2s;
-        }
-        
-        .settings-btn:hover {
-            background-color: var(--gray-100);
-        }
-        
         .main-layout {
             display: grid;
             grid-template-columns: 1.2fr 0.8fr;
@@ -460,6 +438,15 @@
             border-color: var(--primary-color);
             color: white;
         }
+        /* 固定费用必选徽章 */
+        .fixed-fee-badge {
+            padding: 6px 14px;
+            border: 1px solid var(--primary-color);
+            border-radius: 6px;
+            background-color: rgba(37, 99, 235, 0.06);
+            font-size: 0.9rem;
+            white-space: nowrap;
+        }
         /* 电机驱动选项：紧凑排列，尽量单行显示 */
         #motorDriveOptions .laser-tube-btn-group {
             gap: 6px;
@@ -480,81 +467,6 @@
             background-color: var(--gray-400);
             color: var(--gray-600);
             cursor: not-allowed;
-        }
-        
-        .modal {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0, 0, 0, 0.5);
-            z-index: 1000;
-            justify-content: center;
-            align-items: center;
-        }
-        
-        .modal-content {
-            background: white;
-            border-radius: 12px;
-            width: 90%;
-            max-width: 600px;
-            max-height: 90vh;
-            overflow-y: auto;
-            padding: 22px;
-        }
-        
-        .modal-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 18px;
-        }
-        
-        .modal-title {
-            font-size: 1.4rem;
-            font-weight: 600;
-        }
-        
-        .close-modal {
-            background: none;
-            border: none;
-            font-size: 1.5rem;
-            cursor: pointer;
-            color: var(--gray-700);
-        }
-        
-        .tab-container {
-            margin-top: 18px;
-        }
-        
-        .tabs {
-            display: flex;
-            border-bottom: 1px solid var(--gray-200);
-        }
-        
-        .tab {
-            padding: 10px 18px;
-            cursor: pointer;
-            border-bottom: 3px solid transparent;
-            transition: all 0.2s;
-            font-size: 0.9rem;
-        }
-        
-        .tab.active {
-            border-bottom-color: var(--primary-color);
-            color: var(--primary-color);
-            font-weight: 600;
-        }
-        
-        .tab-content {
-            padding: 18px 0;
-            display: none;
-        }
-        
-        .tab-content.active {
-            display: block;
         }
         
         footer {
@@ -744,19 +656,6 @@
             border-bottom: 1px solid var(--gray-200);
         }
         
-        .settings-section {
-            margin-bottom: 18px;
-            padding-bottom: 12px;
-            border-bottom: 1px solid var(--gray-200);
-        }
-        
-        .settings-section-title {
-            font-size: 0.95rem;
-            font-weight: 600;
-            margin-bottom: 10px;
-            color: var(--gray-900);
-        }
-        
         .template-list-item {
             padding: 8px;
             border: 1px solid var(--gray-200);
@@ -800,57 +699,6 @@
             max-height: 250px;
             overflow-y: auto;
             margin-top: 12px;
-        }
-        
-        .backup-info {
-            background-color: var(--gray-100);
-            padding: 10px;
-            border-radius: 8px;
-            margin-top: 12px;
-        }
-        
-        .backup-info-item {
-            margin-bottom: 6px;
-            display: flex;
-            justify-content: space-between;
-        }
-        
-        .backup-info-label {
-            font-weight: 500;
-            font-size: 0.85rem;
-        }
-        
-        .backup-info-value {
-            color: var(--primary-color);
-            font-size: 0.85rem;
-        }
-        
-        .alert {
-            padding: 8px 10px;
-            border-radius: 6px;
-            margin-bottom: 10px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 0.85rem;
-        }
-        
-        .alert-success {
-            background-color: rgba(16, 185, 129, 0.1);
-            border: 1px solid rgba(16, 185, 129, 0.3);
-            color: var(--success-color);
-        }
-        
-        .alert-warning {
-            background-color: rgba(245, 158, 11, 0.1);
-            border: 1px solid rgba(245, 158, 11, 0.3);
-            color: var(--warning-color);
-        }
-        
-        .alert-danger {
-            background-color: rgba(239, 68, 68, 0.1);
-            border: 1px solid rgba(239, 68, 68, 0.3);
-            color: var(--danger-color);
         }
         
         /* 紧凑表格样式 */
@@ -1064,35 +912,6 @@
             margin-top: 10px;
         }
         
-        /* 新增：加载中样式 */
-        .loading-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(255, 255, 255, 0.8);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            z-index: 99999;
-            display: none;
-        }
-        
-        .spinner {
-            width: 50px;
-            height: 50px;
-            border: 5px solid var(--gray-200);
-            border-top: 5px solid var(--primary-color);
-            border-radius: 50%;
-            animation: spin 1s linear infinite;
-        }
-        
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-        
         /* 错误提示样式 */
         .error-message {
             background-color: rgba(239, 68, 68, 0.1);
@@ -1253,23 +1072,12 @@
     </style>
 </head>
 <body>
-    <!-- 加载中遮罩 -->
-    <div class="loading-overlay" id="loadingOverlay">
-        <div class="spinner"></div>
-    </div>
-    
     <div class="content-wrapper">
         <div class="container">
             <header>
                 <div class="logo">
                     <i class="fas fa-laser"></i>
                     <span>KH Laser 报价系统</span>
-                </div>
-                <div class="header-actions">
-                    <button class="settings-btn" id="openSettings">
-                        <i class="fas fa-cog"></i>
-                        <span>系统设置</span>
-                    </button>
                 </div>
             </header>
             
@@ -1349,10 +1157,14 @@
                                 </div>
                             </div>
                             
-                            <!-- 激光管选项 -->
-                            <div id="laserTubeContainer" style="margin-top: 10px; display: none; align-items: center; gap: 12px;">
-                                <label style="margin-bottom: 0; white-space: nowrap;">激光管选项</label>
-                                <div id="laserTubeOptions" class="radio-group" style="display: flex; gap: 12px; flex-wrap: wrap;"></div>
+                            <!-- 激光管选项 + 固定费用徽章（同一行） -->
+                            <div style="margin-top: 10px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+                                <div id="laserTubeContainer" style="display: none; align-items: center; gap: 12px;">
+                                    <label style="margin-bottom: 0; white-space: nowrap;">激光管选项</label>
+                                    <div id="laserTubeOptions" class="radio-group" style="display: flex; gap: 12px; flex-wrap: wrap;"></div>
+                                </div>
+                                <!-- 固定费用必选徽章（由 FIXED_FEES 注册表自动渲染） -->
+                                <div id="fixedFeeBadges" style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;"></div>
                             </div>
 
                             <!-- 工作台选项 -->
@@ -1365,6 +1177,12 @@
                             <div id="motorDriveContainer" style="margin-top: 10px; display: none; align-items: center; gap: 12px;">
                                 <label style="margin-bottom: 0; white-space: nowrap;">Leadshine电机驱动</label>
                                 <div id="motorDriveOptions" class="radio-group" style="display: flex; gap: 12px; flex-wrap: wrap;"></div>
+                            </div>
+
+                            <!-- 工作面积选项（仅 Fiber / UV / Co2 RF 打标机） -->
+                            <div id="workAreaContainer" style="margin-top: 10px; display: none; align-items: center; gap: 12px;">
+                                <label style="margin-bottom: 0; white-space: nowrap;">工作面积</label>
+                                <div id="workAreaOptions" class="radio-group" style="display: flex; gap: 12px; flex-wrap: wrap;"></div>
                             </div>
                             
                             <!-- 机器信息显示 -->
@@ -1533,7 +1351,7 @@
                                 </div>
                                 <div class="price-column">
                                     <div class="price-label">美元报价 (USD)</div>
-                                    <div class="usd-price" id="usdPrice">$0.00</div>
+                                    <div class="usd-price" id="usdPrice">0USD</div>
                                 </div>
                             </div>
                         </div>
@@ -1594,58 +1412,6 @@
                     </div>
                 </div>
             </div>
-            
-            <!-- 系统设置模态框 -->
-            <div class="modal" id="settingsModal">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h2 class="modal-title">
-                            <i class="fas fa-sliders-h"></i>
-                            系统设置
-                        </h2>
-                        <button class="close-modal" id="closeSettings">&times;</button>
-                    </div>
-                    
-                    <div class="tab-content active">
-            <!-- 恢复默认产品数据 -->
-            <div class="settings-section">
-                <div class="settings-section-title">恢复默认产品数据</div>
-                <button class="btn btn-danger" id="resetToDefault" style="width: 100%; margin-bottom: 10px;">
-                    <i class="fas fa-database"></i> 恢复默认产品数据
-                </button>
-                <div class="alert alert-warning">
-                    <i class="fas fa-exclamation-triangle"></i>
-                    <strong>警告：</strong>此操作将重置以下内容为系统默认值：
-                    <ul style="margin: 8px 0 0 20px; font-size: 0.9rem;">
-                        <li>机器和配件数据（恢复为内置版本）</li>
-                        <li>报价模板（恢复为各系列专属模板）</li>
-                        <li>汇率（恢复为6.6）</li>
-                        <li>手续费（恢复为3%）</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="settings-section">
-                <div class="settings-section-title">数据统计</div>
-                <div class="backup-info">
-                    <div class="backup-info-item">
-                        <span class="backup-info-label">机器数据：</span>
-                        <span class="backup-info-value" id="machineDataCount">0 条</span>
-                    </div>
-                    <div class="backup-info-item">
-                        <span class="backup-info-label">产品数据：</span>
-                        <span class="backup-info-value" id="productDataCount">0 条</span>
-                    </div>
-                    <div class="backup-info-item">
-                        <span class="backup-info-label">模板数据：</span>
-                        <span class="backup-info-value" id="templateDataCount">0 条</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-</div>
-</div>
-
         </div>
         
         <footer>
@@ -1802,6 +1568,117 @@
         const MOTOR_DRIVE_SERIES = ['C', 'XC'];
         // 不提供工作台选项的系列（New Desktop 固定为 Steel platform，见专属模板）
         const PLATFORM_HIDDEN_SERIES = ['New Desktop', 'Fiber', 'Co2 RF', 'UV'];
+
+        // 工作面积（场镜）选项：仅 Fiber / UV / Co2 RF 打标机提供，不影响价格
+        const WORK_AREA_OPTIONS = [
+            { id: '70x70', name: '70*70mm' },
+            { id: '110x110', name: '110*110mm' },
+            { id: '150x150', name: '150*150mm' },
+            { id: '200x200', name: '200*200mm' },
+            { id: '300x300', name: '300*300mm' }
+        ];
+        // 需要显示工作面积选项的系列
+        const WORK_AREA_SERIES = ['Fiber', 'Co2 RF', 'UV'];
+        // 默认工作面积
+        const DEFAULT_WORK_AREA_ID = '110x110';
+
+        // ==================== 选项组注册表 ====================
+        // 新增一个选项组只需在此追加一条记录：渲染、隐藏、统一重置、模板变量自动生效。
+        // containerId/optionsId 由 HTML 提供；selectedField 自动纳入 SELECTION_DEFAULTS 的重置流程；
+        // templateKey 会自动注入同名模板变量（如 {workArea}）。
+        const OPTION_GROUPS = [
+            {
+                key: 'laserTube',
+                containerId: 'laserTubeContainer',
+                optionsId: 'laserTubeOptions',
+                selectedField: 'selectedLaserTubeId',
+                upchargeField: 'laserTubeUpcharge',
+                templateKey: 'laserTube',
+                resolveOptions: quote => (quote.selectedPower && LASER_TUBE_OPTIONS[quote.selectedPower]) || null,
+                // 默认选中标配（upcharge === 0）
+                getDefaultOption: opts => opts.find(opt => opt.upcharge === 0) || null
+            },
+            {
+                key: 'platform',
+                containerId: 'platformContainer',
+                optionsId: 'platformOptions',
+                selectedField: 'selectedPlatformId',
+                upchargeField: 'platformUpcharge',
+                templateKey: 'platform',
+                resolveOptions: quote => {
+                    const machine = quote.selectedMachine;
+                    const series = machine ? (machine.series || quote.selectedSeries || '') : '';
+                    return (machine && PLATFORM_HIDDEN_SERIES.indexOf(series) === -1) ? PLATFORM_OPTIONS : null;
+                },
+                // 双平台按机型动态加价，其余取自身加价
+                getUpcharge: (opt, quote) => opt.id === 'dual'
+                    ? getDualPlatformPrice(quote.selectedMachine ? quote.selectedMachine.model : '')
+                    : opt.upcharge,
+                // 按机型选择默认工作台（如 1325 默认 Blade，其余默认蜂窝）
+                getDefaultOption: (opts, quote) => {
+                    const model = quote.selectedMachine ? quote.selectedMachine.model : '';
+                    const defaultId = DEFAULT_PLATFORM_BY_MODEL_PREFIX[getModelPrefix(model)] || 'honeycomb';
+                    return opts.find(opt => opt.id === defaultId) || null;
+                }
+            },
+            {
+                key: 'motorDrive',
+                containerId: 'motorDriveContainer',
+                optionsId: 'motorDriveOptions',
+                selectedField: 'selectedMotorDriveId',
+                upchargeField: 'motorDriveUpcharge',
+                templateKey: 'motorDrive',
+                resolveOptions: quote => {
+                    const machine = quote.selectedMachine;
+                    const series = machine ? (machine.series || quote.selectedSeries || '') : '';
+                    return (machine && MOTOR_DRIVE_SERIES.indexOf(series) !== -1) ? MOTOR_DRIVE_OPTIONS : null;
+                },
+                // 默认选中 two-phase
+                getDefaultOption: opts => opts.find(opt => opt.id === DEFAULT_MOTOR_DRIVE_ID) || opts[0] || null
+            },
+            {
+                key: 'workArea',
+                containerId: 'workAreaContainer',
+                optionsId: 'workAreaOptions',
+                selectedField: 'selectedWorkArea',
+                showUpcharge: false,
+                templateKey: 'workArea',
+                resolveOptions: quote => {
+                    const machine = quote.selectedMachine;
+                    const series = machine ? (machine.series || quote.selectedSeries || '') : '';
+                    return (machine && WORK_AREA_SERIES.indexOf(series) !== -1) ? WORK_AREA_OPTIONS : null;
+                },
+                // 默认选中 110*110mm
+                getDefaultOption: opts => opts.find(opt => opt.id === DEFAULT_WORK_AREA_ID) || null
+            }
+        ];
+
+        // 选项类选中字段的统一默认值：新增选项只需在此登记一次，各重置点统一引用
+        const SELECTION_DEFAULTS = {
+            selectedLaserTubeId: null,
+            laserTubeUpcharge: 0,
+            selectedPlatformId: null,
+            platformUpcharge: 0,
+            selectedMotorDriveId: null,
+            motorDriveUpcharge: 0,
+            selectedWorkArea: ''
+        };
+        // 初始报价 / 重置报价的选中默认值（默认蜂窝平台）
+        const INITIAL_SELECTION_DEFAULTS = Object.assign({}, SELECTION_DEFAULTS, { selectedPlatformId: 'honeycomb' });
+
+        // ==================== 固定费用注册表 ====================
+        // 新增固定费用（必选、按系列生效）只需追加一条数据：价格计算、费用明细行、必选徽章自动生效。
+        const FIXED_FEES = [
+            { label: '整机包装费', series: ['1325C'], amount: 1000 }
+        ];
+
+        // 返回全部固定费用明细（不适用当前系列的金额为 0）
+        function getFixedFeeItems(series) {
+            return FIXED_FEES.map(fee => ({
+                label: fee.label,
+                amount: (series && fee.series.indexOf(series) !== -1) ? fee.amount : 0
+            }));
+        }
 
         // 从机器型号中提取数字前缀（如 5030A -> 5030）
         function getModelPrefix(model) {
@@ -2160,7 +2037,7 @@
         { id: 'kf305', series: 'UV', model: 'Logan', style: '分体式', power: '5W air cooling', price: 12540, priceTier2: 13420, priceTier3: 15050, packingSize: '77*47*85', cbm: 0.4, volumeWeight: 52, actualWeight: 0, airPump: '', fan: '' },
         { id: 'kf306', series: 'UV', model: 'Logan', style: '柜式', power: '5W air cooling', price: 12540, priceTier2: 13420, priceTier3: 15050, packingSize: '91*81*106', cbm: 0.8, volumeWeight: 131, actualWeight: 0, airPump: '', fan: '' },
         { id: 'kf307', series: 'UV', model: 'Logan', style: '一体式B', power: '5W air cooling', price: 12140, priceTier2: 13000, priceTier3: 14570, packingSize: '86*44*46', cbm: 0.2, volumeWeight: 30, actualWeight: 0, airPump: '', fan: '' },
-        { id: 'kf308', series: 'UV', model: 'Logan', style: '分体式', power: '10W water cooling', price: 18740, priceTier2: 20050, priceTier3: 22490, packingSize: '77*47*85', cbm: 0.4, volumeWeight: 52, actualWeight: 0, airPump: '', fan: '' },
+        { id: 'kf308', series: 'UV', model: 'Logan', style: '分体式', power: '10W water cooling', price: 18740, priceTier2: 20050, priceTier3: 22490, packingSize: '77*77*87', cbm: 0.4, volumeWeight: 52, actualWeight: 0, airPump: '', fan: '' },
         { id: 'kf309', series: 'UV', model: 'Logan', style: '柜式', power: '10W water cooling', price: 18740, priceTier2: 20050, priceTier3: 22490, packingSize: '91*81*106', cbm: 0.8, volumeWeight: 131, actualWeight: 0, airPump: '', fan: '' },
         { id: 'kf310', series: 'UV', model: 'Logan', style: '分体式', power: '15W water cooling', price: 36940, priceTier2: 39530, priceTier3: 44330, packingSize: '77*77*87', cbm: 0.4, volumeWeight: 52, actualWeight: 0, airPump: '', fan: '' },
         { id: 'kf311', series: 'UV', model: 'Logan', style: '柜式', power: '15W water cooling', price: 36940, priceTier2: 39530, priceTier3: 44330, packingSize: '91*81*106', cbm: 0.8, volumeWeight: 131, actualWeight: 0, airPump: '', fan: '' },
@@ -2204,17 +2081,17 @@
         { id: 'kf349', series: 'UV', model: 'Pulse-X', style: '分体式', power: '5W air cooling', price: 9250, priceTier2: 9900, priceTier3: 11100, packingSize: '77*47*85', cbm: 0.4, volumeWeight: 52, actualWeight: 0, airPump: '', fan: '' },
         { id: 'kf350', series: 'UV', model: 'Pulse-X', style: '柜式', power: '5W air cooling', price: 9250, priceTier2: 9900, priceTier3: 11100, packingSize: '91*81*106', cbm: 0.8, volumeWeight: 131, actualWeight: 0, airPump: '', fan: '' },
         { id: 'kf351', series: 'UV', model: 'Pulse-X', style: '一体式B', power: '5W air cooling', price: 8850, priceTier2: 9470, priceTier3: 10620, packingSize: '86*44*46', cbm: 0.2, volumeWeight: 30, actualWeight: 0, airPump: '', fan: '' },
-        { id: 'kf352', series: 'UV', model: 'Pulse-X', style: '分体式', power: '10W water cooling', price: 14150, priceTier2: 15140, priceTier3: 16980, packingSize: '77*47*85', cbm: 0.4, volumeWeight: 52, actualWeight: 0, airPump: '', fan: '' },
+        { id: 'kf352', series: 'UV', model: 'Pulse-X', style: '分体式', power: '10W water cooling', price: 14150, priceTier2: 15140, priceTier3: 16980, packingSize: '77*77*87', cbm: 0.4, volumeWeight: 52, actualWeight: 0, airPump: '', fan: '' },
         { id: 'kf353', series: 'UV', model: 'Pulse-X', style: '柜式', power: '10W water cooling', price: 14150, priceTier2: 15140, priceTier3: 16980, packingSize: '91*81*106', cbm: 0.8, volumeWeight: 131, actualWeight: 0, airPump: '', fan: '' },
         { id: 'kf354', series: 'UV', model: 'Pulse-X', style: '一体式B', power: '10W water cooling', price: 13750, priceTier2: 14720, priceTier3: 16500, packingSize: '86*44*46', cbm: 0.2, volumeWeight: 30, actualWeight: 0, airPump: '', fan: '' },
         { id: 'kf355', series: 'UV', model: 'Gain', style: '分体式', power: '6W water cooling', price: 8420, priceTier2: 9010, priceTier3: 10100, packingSize: '77*77*87', cbm: 0.4, volumeWeight: 52, actualWeight: 0, airPump: '', fan: '' },
         { id: 'kf356', series: 'UV', model: 'Gain', style: '柜式', power: '6W water cooling', price: 8420, priceTier2: 9010, priceTier3: 10100, packingSize: '91*81*106', cbm: 0.8, volumeWeight: 131, actualWeight: 0, airPump: '', fan: '' },
         { id: 'kf357', series: 'UV', model: 'Gain', style: '一体式B', power: '6W water cooling', price: 8020, priceTier2: 8580, priceTier3: 9630, packingSize: '86*44*46', cbm: 0.2, volumeWeight: 30, actualWeight: 0, airPump: '', fan: '' },
-        { id: 'kf358', series: 'UV', model: 'Gain', style: '分体式', power: '10W water cooling', price: 13240, priceTier2: 14170, priceTier3: 15900, packingSize: '77*47*85', cbm: 0.4, volumeWeight: 52, actualWeight: 0, airPump: '', fan: '' },
+        { id: 'kf358', series: 'UV', model: 'Gain', style: '分体式', power: '10W water cooling', price: 13240, priceTier2: 14170, priceTier3: 15900, packingSize: '77*77*87', cbm: 0.4, volumeWeight: 52, actualWeight: 0, airPump: '', fan: '' },
         { id: 'kf359', series: 'UV', model: 'Gain', style: '柜式', power: '10W water cooling', price: 13240, priceTier2: 14170, priceTier3: 15900, packingSize: '91*81*106', cbm: 0.8, volumeWeight: 131, actualWeight: 0, airPump: '', fan: '' },
-        { id: 'kf360', series: 'UV', model: 'Gain', style: '分体式', power: '15W water cooling', price: 27940, priceTier2: 29900, priceTier3: 33530, packingSize: '77*47*85', cbm: 0.4, volumeWeight: 52, actualWeight: 0, airPump: '', fan: '' },
+        { id: 'kf360', series: 'UV', model: 'Gain', style: '分体式', power: '15W water cooling', price: 27940, priceTier2: 29900, priceTier3: 33530, packingSize: '77*77*87', cbm: 0.4, volumeWeight: 52, actualWeight: 0, airPump: '', fan: '' },
         { id: 'kf361', series: 'UV', model: 'Gain', style: '柜式', power: '15W water cooling', price: 27940, priceTier2: 29900, priceTier3: 33530, packingSize: '91*81*106', cbm: 0.8, volumeWeight: 131, actualWeight: 0, airPump: '', fan: '' },
-        { id: 'kf362', series: 'UV', model: 'Gain', style: '分体式', power: '20W water cooling', price: 38320, priceTier2: 41000, priceTier3: 46000, packingSize: '77*47*85', cbm: 0.4, volumeWeight: 52, actualWeight: 0, airPump: '', fan: '' },
+        { id: 'kf362', series: 'UV', model: 'Gain', style: '分体式', power: '20W water cooling', price: 38320, priceTier2: 41000, priceTier3: 46000, packingSize: '77*77*87', cbm: 0.4, volumeWeight: 52, actualWeight: 0, airPump: '', fan: '' },
         { id: 'kf363', series: 'UV', model: 'Gain', style: '柜式', power: '20W water cooling', price: 38320, priceTier2: 41000, priceTier3: 46000, packingSize: '91*81*106', cbm: 0.8, volumeWeight: 131, actualWeight: 0, airPump: '', fan: '' },
         // New Desktop - M3/H2 系统（40W/50W 科绘，60W 科绘一米，75-90W 永利H1）
         { id: 'khd1', series: 'New Desktop', model: '3020-M3/H2', power: '40W', price: 2100, priceTier2: 2250, priceTier3: 2520, packingSize: '97*70*47', cbm: 0.4, volumeWeight: 54, actualWeight: 49, airPump: '002', fan: 'Built-in' },
@@ -2242,20 +2119,20 @@
             
             products: {
                 waterCoolers: [
-            { id: 'kh193', name: 'KH6000', model: 'KH6000', price: 900, priceTier2: 963, priceTier3: 1080 },
-            { id: 'kh194', name: 'CW3000', model: 'CW3000', price: 450, priceTier2: 482, priceTier3: 540 },
-            { id: 'kh195', name: 'CW5200', model: 'CW5200', price: 1300, priceTier2: 1391, priceTier3: 1560 },
-            { id: 'kh196', name: 'CW5202', model: 'CW5202', price: 1400, priceTier2: 1498, priceTier3: 1680 },
-            { id: 'kh197', name: 'CW6000', model: 'CW6000', price: 2600, priceTier2: 2782, priceTier3: 3120 },
-            { id: 'kh198', name: 'S&ACW5200', model: 'S&ACW5200', price: 1700, priceTier2: 1819, priceTier3: 2040 },
-            { id: 'kh199', name: 'S&ACW6000', model: 'S&ACW6000', price: 3300, priceTier2: 3531, priceTier3: 3960 },
-            { id: 'kh200', name: 'S&ACW3000', model: '', price: 650, priceTier2: 696, priceTier3: 780 },
+            { id: 'kh193', name: 'KH6000', model: 'KH6000', price: 900, priceTier2: 960, priceTier3: 1080 },
+            { id: 'kh194', name: 'CW3000', model: 'CW3000', price: 450, priceTier2: 480, priceTier3: 540 },
+            { id: 'kh195', name: 'CW5200', model: 'CW5200', price: 1300, priceTier2: 1400, priceTier3: 1560 },
+            { id: 'kh196', name: 'CW5202', model: 'CW5202', price: 1400, priceTier2: 1500, priceTier3: 1680 },
+            { id: 'kh197', name: 'CW6000', model: 'CW6000', price: 2600, priceTier2: 2790, priceTier3: 3120 },
+            { id: 'kh198', name: 'S&ACW5200', model: 'S&ACW5200', price: 1500, priceTier2: 1610, priceTier3: 1800 },
+            { id: 'kh199', name: 'S&ACW6000', model: 'S&ACW6000', price: 3300, priceTier2: 3530, priceTier3: 3960 },
+            { id: 'kh200', name: 'S&ACW3000', model: '', price: 500, priceTier2: 540, priceTier3: 600 },
                 ],
                 
                 accessories: [
-            { id: 'kh201', name: 'Chuck Rotating Shaft', model: '', price: 720, priceTier2: 770, priceTier3: 870 },
+            { id: 'kh201', name: 'D80 Rotary Axis', model: '', price: 580, priceTier2: 620, priceTier3: 700 },
             { id: 'kh202', name: 'Auto focus', model: '', price: 300, priceTier2: 300, priceTier3: 300 },
-            { id: 'kh203', name: 'A set of spare lenses', model: '', price: 175, priceTier2: 186, priceTier3: 216 },
+            { id: 'kh203', name: 'A set of spare lenses', model: '', price: 139, priceTier2: 151, priceTier3: 168 },
             { id: 'kh205', name: 'HIWIN Guide Rail', model: '', price: 1000, priceTier2: 1000, priceTier3: 1000 },
             { id: 'kh206', name: 'mini camera', model: '', price: 700, priceTier2: 700, priceTier3: 700 },
             { id: 'kh207', name: 'CCD camera', model: '', price: 2500, priceTier2: 2500, priceTier3: 2500 },
@@ -2373,11 +2250,9 @@
  packing size: {packingSize} cm
  weight: {actualWeight}
 
- Model {machineModel}
- 1. Blue and white casing
+ 1. JCZ control board
  2. SINO RC1001 Dual Red Light Galvanometer
- 3.Field lens 110*110mm （optional）
- 4.JCZ Genuine Board Card
+ 3.Field lens {workArea}
  ====================================
  Total price: {totalUSD}`,
                 lastUsed: null
@@ -2408,7 +2283,7 @@
             {
                 id: 'template7',
                 name: 'New Desktop报价模板',
-                content: `Model {machineModel} control system
+                content: `Model {machineModel} 
  packing size: {packingSize} cm
  weight: {actualWeight}
  with water pump
@@ -2451,7 +2326,7 @@
         // 必须同时更新此版本号，用户刷新页面才会自动加载新数据。
         // 用户的汇率和手续费设置不受影响，始终保留。
         // 页脚显示的版本号由此处自动同步，无需另外修改 HTML。
-        const DATA_VERSION = '2.9.23';
+        const DATA_VERSION = '2.9.26';
         const DEFAULT_EXCHANGE_RATE = 6.6;
         const DEFAULT_SERVICE_FEE_RATE = 0.03;   // 3%
 
@@ -2476,12 +2351,7 @@
                         selectedModel: '',
                         selectedPower: '',
                         selectedMachine: null,
-                        selectedLaserTubeId: null,
-                        laserTubeUpcharge: 0,
-                        selectedPlatformId: 'honeycomb',
-                        platformUpcharge: 0,
-                        selectedMotorDriveId: null,
-                        motorDriveUpcharge: 0,
+                        ...INITIAL_SELECTION_DEFAULTS,
                         selectedWaterCooler: null,
                         selectedAccessories: [],
                         selectedOtherAccessories: [],
@@ -2749,46 +2619,6 @@
                     }
                 },
                 
-                resetAllToDefault() {
-                    try {
-                        this.data.machines = JSON.parse(JSON.stringify(DEFAULT_DATA.machines));
-                        
-                        this.data.products = {
-                            waterCoolers: JSON.parse(JSON.stringify(DEFAULT_DATA.products.waterCoolers)),
-                            accessories: JSON.parse(JSON.stringify(DEFAULT_DATA.products.accessories)),
-                            otherAccessories: JSON.parse(JSON.stringify(DEFAULT_DATA.products.otherAccessories))
-                        };
-                        
-                        this.data.templates = JSON.parse(JSON.stringify(DEFAULT_TEMPLATES));
-                        
-                        this.data.exchangeRate = DEFAULT_EXCHANGE_RATE;
-                        this.data.serviceFeeRate = DEFAULT_SERVICE_FEE_RATE;
-                        
-                        this.saveToLocalStorage();
-                        
-                        return true;
-                    } catch (error) {
-                        console.error('重置所有默认数据失败:', error);
-                        return false;
-                    }
-                },
-                
-                // 数据统计
-                getDataStats() {
-                    try {
-                        return {
-                            machines: this.data.machines.length,
-                            waterCoolers: this.data.products.waterCoolers.length,
-                            accessories: this.data.products.accessories.length,
-                            otherAccessories: this.data.products.otherAccessories.length,
-                            templates: this.data.templates.length
-                        };
-                    } catch (error) {
-                        console.error('获取数据统计失败:', error);
-                        return { machines: 0, waterCoolers: 0, accessories: 0, otherAccessories: 0, templates: 0 };
-                    }
-                },
-                
                 // 根据系列名称返回匹配的模板对象（自动选择用）
                 getTemplateForSeries: function(series) {
                     try {
@@ -2951,7 +2781,21 @@
                         if (quoteData.selectedMachine && quoteData.selectedMachine.packingSize) {
                             packingSize = quoteData.selectedMachine.packingSize;
                         }
-                        
+
+                        // 选项类模板变量：按 OPTION_GROUPS 注册表统一生成（新增选项无需改此处）
+                        const optionVariables = {};
+                        OPTION_GROUPS.forEach(group => {
+                            if (!group.templateKey) return;
+                            let value = '-';
+                            const options = group.resolveOptions ? group.resolveOptions(quoteData) : null;
+                            const selectedId = quoteData[group.selectedField];
+                            if (options && selectedId) {
+                                const found = options.find(opt => opt.id === selectedId);
+                                if (found) value = found.name;
+                            }
+                            optionVariables[group.templateKey] = value;
+                        });
+
                         // 实际重量
                         let actualWeight = '-';
                         if (quoteData.selectedMachine && quoteData.selectedMachine.actualWeight) {
@@ -2964,36 +2808,6 @@
                         if (quoteData.selectedMachine) {
                             airPump = quoteData.selectedMachine.airPump || '-';
                             fan = quoteData.selectedMachine.fan || '-';
-                        }
-                        
-                        // 获取激光管名称（不含价格）
-                        let laserTube = '-';
-                        if (quoteData.selectedLaserTubeId && quoteData.selectedPower) {
-                            const tubeOptions = LASER_TUBE_OPTIONS[quoteData.selectedPower];
-                            if (tubeOptions) {
-                                const found = tubeOptions.find(opt => opt.id === quoteData.selectedLaserTubeId);
-                                if (found) {
-                                    laserTube = found.name;
-                                }
-                            }
-                        }
-
-                        // 获取工作平台英文名称
-                        let platform = '-';
-                        if (quoteData.selectedPlatformId) {
-                            const found = PLATFORM_OPTIONS.find(opt => opt.id === quoteData.selectedPlatformId);
-                            if (found) {
-                                platform = found.name;
-                            }
-                        }
-
-                        // 获取 Leadshine 电机驱动名称
-                        let motorDrive = '-';
-                        if (quoteData.selectedMotorDriveId) {
-                            const found = MOTOR_DRIVE_OPTIONS.find(opt => opt.id === quoteData.selectedMotorDriveId);
-                            if (found) {
-                                motorDrive = found.name;
-                            }
                         }
                         
                         // 水冷机选择
@@ -3029,17 +2843,15 @@
                             machinePower,
                             style,
                             packingSize,
+                            ...optionVariables,
                             actualWeight,
                             airPump,
                             fan,
-                            laserTube,
-                            platform,
-                            motorDrive,
                             waterCooler,
                             standardAccessories,
                             otherAccessories,
                             totalCNY: `¥${calculated.totalCNY}`,
-                            totalUSD: `$${calculated.totalUSD}`,
+                            totalUSD: `${calculated.rawUSD}USD`,
                             machinePrice: calculated.machinePrice,
                             laserTubeUpcharge: calculated.laserTubeUpcharge,
                             platformUpcharge: calculated.platformUpcharge,
@@ -3187,7 +2999,6 @@
                       this.initProductOptions();
                       CalculationEngine.recalculateAll();
                       KHQuoteSystem.UIModule.renderAll();
-                      this.updateSettingsStats();
                       this.initCollapseEvents();
                       this.initInternationalTypeButtons();
                       this.updateSelectedTemplateDisplay();
@@ -3205,10 +3016,7 @@
                             selectedModel: '',
                             selectedPower: '',
                             selectedMachine: null,
-                            selectedPlatformId: 'honeycomb',
-                            platformUpcharge: 0,
-                            selectedMotorDriveId: null,
-                            motorDriveUpcharge: 0,
+                            ...INITIAL_SELECTION_DEFAULTS,
                             selectedWaterCooler: null,
                             selectedAccessories: [],
                             selectedOtherAccessories: [],
@@ -3357,12 +3165,7 @@
                                     selectedStyle: '',
                                     selectedPower: '',
                                     selectedMachine: null,
-                                    selectedLaserTubeId: null,
-                                    laserTubeUpcharge: 0,
-                                    selectedPlatformId: null,
-                                    platformUpcharge: 0,
-                                    selectedMotorDriveId: null,
-                                    motorDriveUpcharge: 0
+                                    ...SELECTION_DEFAULTS
                                 };
                                 if (isFiber) {
                                     seriesReset.selectedWaterCooler = '';
@@ -3425,12 +3228,7 @@
                                     selectedStyle: '',
                                     selectedPower: '',
                                     selectedMachine: null,
-                                    selectedLaserTubeId: null,
-                                    laserTubeUpcharge: 0,
-                                    selectedPlatformId: null,
-                                    platformUpcharge: 0,
-                                    selectedMotorDriveId: null,
-                                    motorDriveUpcharge: 0
+                                    ...SELECTION_DEFAULTS
                                 });
                                 CalculationEngine.recalculateAll();
                                 KHQuoteSystem.UIModule.renderAll();
@@ -3462,12 +3260,7 @@
                                         selectedStyle: style,
                                         selectedPower: '',
                                         selectedMachine: null,
-                                        selectedLaserTubeId: null,
-                                        laserTubeUpcharge: 0,
-                                        selectedPlatformId: null,
-                                        platformUpcharge: 0,
-                                        selectedMotorDriveId: null,
-                                        motorDriveUpcharge: 0
+                                        ...SELECTION_DEFAULTS
                                     });
                                     CalculationEngine.recalculateAll();
                                     KHQuoteSystem.UIModule.renderAll();
@@ -3502,30 +3295,19 @@
                                         selectedStyle: style,
                                         selectedPower: power,
                                         selectedMachine: machine || { series, model, style, power, ...powerData },
-                                        selectedLaserTubeId: null,
-                                        laserTubeUpcharge: 0,
-                                        selectedPlatformId: null,
-                                        platformUpcharge: 0,
-                                        selectedMotorDriveId: null,
-                                        motorDriveUpcharge: 0
+                                        ...SELECTION_DEFAULTS
                                     });
                                     
-                                    this.updateLaserTubeOptions();
-                                    this.updatePlatformOptions();
-                                    // 电机驱动选项内部会按系列（C / XC）自动显隐
-                                    this.updateMotorDriveOptions();
+                                    // 选项组与固定费用徽章统一按注册表渲染
+                                    this.updateAllOptionGroups();
+                                    this.updateFixedFeeBadges();
                                     this.showMachineInfo(powerData);
                                     KHQuoteSystem.UIModule.updateInternationalShipping();
                                 } else {
                                     DataModule.updateCurrentQuote({ 
                                         selectedPower: '',
                                         selectedMachine: null,
-                                        selectedLaserTubeId: null,
-                                        laserTubeUpcharge: 0,
-                                        selectedPlatformId: null,
-                                        platformUpcharge: 0,
-                                        selectedMotorDriveId: null,
-                                        motorDriveUpcharge: 0
+                                        ...SELECTION_DEFAULTS
                                     });
                                     this.hideMachineInfo();
                                     this.hideAllOptionGroups();
@@ -3543,16 +3325,16 @@
                     }
                 },
 
-                // 隐藏并清空所有选项组（激光管 / 工作台 / 电机驱动）
+                // 隐藏并清空所有选项组（由 OPTION_GROUPS 注册表自动推导）
                 hideAllOptionGroups() {
-                    ['laserTubeContainer', 'platformContainer', 'motorDriveContainer'].forEach(id => {
-                        const el = document.getElementById(id);
-                        if (el) el.style.display = 'none';
+                    OPTION_GROUPS.forEach(group => {
+                        const container = document.getElementById(group.containerId);
+                        if (container) container.style.display = 'none';
+                        const optionsDiv = document.getElementById(group.optionsId);
+                        if (optionsDiv) optionsDiv.innerHTML = '';
                     });
-                    ['laserTubeOptions', 'platformOptions', 'motorDriveOptions'].forEach(id => {
-                        const el = document.getElementById(id);
-                        if (el) el.innerHTML = '';
-                    });
+                    const feeBadges = document.getElementById('fixedFeeBadges');
+                    if (feeBadges) feeBadges.innerHTML = '';
                 },
 
                 showMachineInfo(powerData) {
@@ -3596,7 +3378,8 @@
                  * @param {string} config.optionsId   按钮容器ID
                  * @param {Array|null} config.options 选项数组；为 null/空时隐藏
                  * @param {string} config.selectedField 选中项ID在 currentQuote 中的字段名
-                 * @param {string} config.upchargeField 加价在 currentQuote 中的字段名
+                 * @param {string} [config.upchargeField] 加价在 currentQuote 中的字段名（无加价时可不传）
+                 * @param {boolean} [config.showUpcharge] 按钮是否展示加价，默认展示
                  * @param {Function} [config.getUpcharge] 单项加价计算，默认取 opt.upcharge
                  * @param {Function} [config.getDefaultOption] 返回默认选中项（option）或 null
                  */
@@ -3614,7 +3397,6 @@
                     }
 
                     const getUpcharge = config.getUpcharge || (opt => opt.upcharge || 0);
-
                     container.style.display = 'flex';
                     optionsDiv.innerHTML = '';
 
@@ -3622,23 +3404,25 @@
                     btnGroup.className = 'laser-tube-btn-group';
 
                     options.forEach(opt => {
-                        const upcharge = getUpcharge(opt);
+                        const upcharge = getUpcharge(opt, quote);
 
                         const btn = document.createElement('button');
                         btn.type = 'button';
                         btn.className = 'laser-tube-btn';
                         btn.dataset.id = opt.id;
                         btn.dataset.upcharge = upcharge;
-                        btn.textContent = `${opt.shortName || opt.name} (+¥${upcharge})`;
+                        const optionLabel = opt.shortName || opt.name;
+                        btn.textContent = config.showUpcharge === false ? optionLabel : `${optionLabel} (+¥${upcharge})`;
 
                         btn.addEventListener('click', () => {
                             optionsDiv.querySelectorAll('.laser-tube-btn').forEach(b => b.classList.remove('active'));
                             btn.classList.add('active');
 
-                            DataModule.updateCurrentQuote({
-                                [config.selectedField]: btn.dataset.id,
-                                [config.upchargeField]: parseInt(btn.dataset.upcharge) || 0
-                            });
+                            const updates = { [config.selectedField]: btn.dataset.id };
+                            if (config.upchargeField) {
+                                updates[config.upchargeField] = parseInt(btn.dataset.upcharge) || 0;
+                            }
+                            DataModule.updateCurrentQuote(updates);
                             CalculationEngine.recalculateAll();
                             UIModule.renderAll();
                         });
@@ -3651,13 +3435,14 @@
                     // 恢复已选；若未选则应用默认项
                     let currentId = quote[config.selectedField];
                     if (!currentId && config.getDefaultOption) {
-                        const defaultOption = config.getDefaultOption(options);
+                        const defaultOption = config.getDefaultOption(options, quote);
                         if (defaultOption) {
                             currentId = defaultOption.id;
-                            DataModule.updateCurrentQuote({
-                                [config.selectedField]: currentId,
-                                [config.upchargeField]: getUpcharge(defaultOption)
-                            });
+                            const updates = { [config.selectedField]: currentId };
+                            if (config.upchargeField) {
+                                updates[config.upchargeField] = getUpcharge(defaultOption, quote);
+                            }
+                            DataModule.updateCurrentQuote(updates);
                         }
                     }
                     // 高亮当前或默认选中的按钮
@@ -3667,59 +3452,36 @@
                     }
                 },
 
-                // 激光管选项（按功率）
-                updateLaserTubeOptions() {
-                    const power = DataModule.getCurrentQuote().selectedPower;
+                // 按注册表渲染单个选项组（新增选项无需改动此方法）
+                renderOptionGroupByKey(key) {
+                    const group = OPTION_GROUPS.find(g => g.key === key);
+                    if (!group) return;
+                    const quote = DataModule.getCurrentQuote();
                     this.renderOptionGroup({
-                        containerId: 'laserTubeContainer',
-                        optionsId: 'laserTubeOptions',
-                        options: (power && LASER_TUBE_OPTIONS[power]) ? LASER_TUBE_OPTIONS[power] : null,
-                        selectedField: 'selectedLaserTubeId',
-                        upchargeField: 'laserTubeUpcharge',
-                        // 默认选中标配（upcharge === 0）
-                        getDefaultOption: opts => opts.find(opt => opt.upcharge === 0) || null
+                        ...group,
+                        options: group.resolveOptions ? group.resolveOptions(quote) : null
                     });
                 },
 
-                // 工作台选项
-                updatePlatformOptions() {
-                    const currentQuote = DataModule.getCurrentQuote();
-                    const machine = currentQuote.selectedMachine;
-                    const model = machine ? (machine.model || '') : '';
-                    const series = machine ? (machine.series || currentQuote.selectedSeries || '') : '';
-                    // New Desktop 固定钢平台，不显示工作台选项
-                    const visible = !!machine && PLATFORM_HIDDEN_SERIES.indexOf(series) === -1;
-                    const dualPrice = getDualPlatformPrice(model);
-                    this.renderOptionGroup({
-                        containerId: 'platformContainer',
-                        optionsId: 'platformOptions',
-                        options: visible ? PLATFORM_OPTIONS : null,
-                        selectedField: 'selectedPlatformId',
-                        upchargeField: 'platformUpcharge',
-                        // 双平台使用动态加价，其余使用自身 upcharge
-                        getUpcharge: opt => (opt.id === 'dual') ? dualPrice : opt.upcharge,
-                        // 没有选中时按机型选择默认工作台（如 1325 默认 Blade，其余默认蜂窝平台）
-                        getDefaultOption: opts => {
-                            const defaultId = DEFAULT_PLATFORM_BY_MODEL_PREFIX[getModelPrefix(model)] || 'honeycomb';
-                            return opts.find(opt => opt.id === defaultId) || null;
-                        }
-                    });
+                // 统一渲染全部选项组（功率/机型变化后调用）
+                updateAllOptionGroups() {
+                    OPTION_GROUPS.forEach(group => this.renderOptionGroupByKey(group.key));
                 },
 
-                // Leadshine 电机驱动选项（仅 C / XC 系列）
-                updateMotorDriveOptions() {
-                    const currentQuote = DataModule.getCurrentQuote();
-                    const machine = currentQuote.selectedMachine;
-                    const series = machine ? (machine.series || currentQuote.selectedSeries || '') : '';
-                    const visible = !!machine && MOTOR_DRIVE_SERIES.indexOf(series) !== -1;
-                    this.renderOptionGroup({
-                        containerId: 'motorDriveContainer',
-                        optionsId: 'motorDriveOptions',
-                        options: visible ? MOTOR_DRIVE_OPTIONS : null,
-                        selectedField: 'selectedMotorDriveId',
-                        upchargeField: 'motorDriveUpcharge',
-                        // 默认选中 two-phase
-                        getDefaultOption: opts => opts.find(opt => opt.id === DEFAULT_MOTOR_DRIVE_ID) || opts[0] || null
+                // 固定费用必选徽章（按 FIXED_FEES 注册表渲染，仅显示当前系列适用的费用）
+                updateFixedFeeBadges() {
+                    const quote = DataModule.getCurrentQuote();
+                    const machine = quote.selectedMachine;
+                    const series = machine ? (machine.series || '') : '';
+                    const holder = document.getElementById('fixedFeeBadges');
+                    if (!holder) return;
+                    holder.innerHTML = '';
+                    if (!machine) return;
+                    FIXED_FEES.filter(fee => fee.series.indexOf(series) !== -1).forEach(fee => {
+                        const badge = document.createElement('div');
+                        badge.className = 'fixed-fee-badge';
+                        badge.innerHTML = `${fee.label}：<span style="color: var(--danger-color); font-weight: 600;">+¥${fee.amount}</span><span style="color: var(--gray-700); font-size: 0.8rem;">（必选）</span>`;
+                        holder.appendChild(badge);
                     });
                 },
 
@@ -4258,54 +4020,6 @@
                     }
                 },
                 
-                updateSettingsStats() {
-                    try {
-                        const stats = DataModule.getDataStats();
-
-                        document.getElementById('machineDataCount').textContent = `${stats.machines} 条`;
-                        document.getElementById('productDataCount').textContent = `${stats.waterCoolers + stats.accessories + stats.otherAccessories} 条`;
-                        document.getElementById('templateDataCount').textContent = `${stats.templates} 条`;
-                    } catch (error) {
-                        console.error('更新设置统计失败:', error);
-                    }
-                },
-
-                showModal(modalId) {
-                    try {
-                        document.getElementById(modalId).style.display = 'flex';
-                        
-                        if (modalId === 'settingsModal') {
-                            this.updateSettingsStats();
-                        }
-                    } catch (error) {
-                        console.error('显示模态框失败:', error);
-                    }
-                },
-                
-                hideModal(modalId) {
-                    try {
-                        document.getElementById(modalId).style.display = 'none';
-                    } catch (error) {
-                        console.error('隐藏模态框失败:', error);
-                    }
-                },
-                
-                showLoading() {
-                    try {
-                        document.getElementById('loadingOverlay').style.display = 'flex';
-                    } catch (error) {
-                        console.error('显示加载中失败:', error);
-                    }
-                },
-                
-                hideLoading() {
-                    try {
-                        document.getElementById('loadingOverlay').style.display = 'none';
-                    } catch (error) {
-                        console.error('隐藏加载中失败:', error);
-                    }
-                },
-                
                 // 内部方法，用于从计算状态更新报价显示
                 updateQuoteDisplayFromState(state) {
                     try {
@@ -4313,7 +4027,7 @@
                         const usdPrice = this.getElement('usdPrice');
                         
                         if (cnyPrice) cnyPrice.textContent = `¥${CalculationEngine.formatPrice(state.finalTotalCNY)}`;
-                        if (usdPrice) usdPrice.textContent = `$${CalculationEngine.formatPrice(state.finalTotalUSD)}`;
+                        if (usdPrice) usdPrice.textContent = `${state.finalTotalUSD}USD`;
                         
                         // 更新费用明细显示
                         this.updatePriceDetailsFromState(state);
@@ -4352,6 +4066,17 @@
                         if (priceDetailLaserTube) priceDetailLaserTube.textContent = `¥${CalculationEngine.formatPrice(laserUpcharge)}`;
                         if (priceDetailPlatform) priceDetailPlatform.textContent = `¥${CalculationEngine.formatPrice(platformUpcharge)}`;
                         if (priceDetailMotorDrive) priceDetailMotorDrive.textContent = `¥${CalculationEngine.formatPrice(motorDriveUpcharge)}`;
+                        // 固定费用明细行：按 FIXED_FEES 注册表动态渲染（新增费用无需改 HTML）
+                        const priceDetailTotalRow = priceDetailTotal ? priceDetailTotal.closest('.price-row') : null;
+                        document.querySelectorAll('.price-row.fixed-fee-row').forEach(row => row.remove());
+                        if (priceDetailTotalRow) {
+                            (state.fixedFeeItems || []).forEach(item => {
+                                const row = document.createElement('div');
+                                row.className = 'price-row fixed-fee-row';
+                                row.innerHTML = `<span class="price-detail-label">${item.label}:</span><span class="price-detail-value">¥${CalculationEngine.formatPrice(item.amount)}</span>`;
+                                priceDetailTotalRow.parentNode.insertBefore(row, priceDetailTotalRow);
+                            });
+                        }
                         if (priceDetailWaterCooler) priceDetailWaterCooler.textContent = `¥${CalculationEngine.formatPrice(state.waterChillerPrice)}`;
                         if (priceDetailAccessories) priceDetailAccessories.textContent = `¥${CalculationEngine.formatPrice(state.accessoriesPrice)}`;
                         if (priceDetailOtherAccessories) priceDetailOtherAccessories.textContent = `¥${CalculationEngine.formatPrice(state.otherPartsPrice)}`;
@@ -4604,100 +4329,6 @@
                             });
                         }
                         
-                        // 系统设置按钮事件
-                        const openSettingsBtn = document.getElementById('openSettings');
-                        if (openSettingsBtn) {
-                            openSettingsBtn.addEventListener('click', () => {
-                                UIModule.showModal('settingsModal');
-                            });
-                        }
-                        
-                        const closeSettingsBtn = document.getElementById('closeSettings');
-                        if (closeSettingsBtn) {
-                            closeSettingsBtn.addEventListener('click', () => {
-                                UIModule.hideModal('settingsModal');
-                            });
-                        }
-
-                        // 恢复默认产品数据按钮
-                        const resetToDefaultBtn = document.getElementById('resetToDefault');
-                        if (resetToDefaultBtn) {
-                            resetToDefaultBtn.addEventListener('click', () => {
-                                try {
-                                    if (confirm('确定要恢复默认产品数据吗？\n\n这将重置以下所有内容为系统内置版本：\n- 机器数据\n- 水冷机、配件、其他配件\n- 报价模板\n- 汇率')) {
-                                        UIModule.showLoading();
-                                        
-                                        // 调用数据模块的完全重置方法
-                                        const success = DataModule.resetAllToDefault();
-                                        
-                                        if (success) {
-                                            // 重置数据与表单
-                                            setTimeout(() => {
-                                                // 1. 重置当前报价数据（清空所有选择）
-                                                KHQuoteSystem.DataModule.updateCurrentQuote({
-                                                    selectedSeries: '',
-                                                    selectedModel: '',
-                                                    selectedPower: '',
-                                                    selectedMachine: null,
-                                                    selectedLaserTubeId: null,
-                                                    laserTubeUpcharge: 0,
-                                                    selectedPlatformId: 'honeycomb',
-                                                    platformUpcharge: 0,
-                                                    selectedMotorDriveId: null,
-                                                    motorDriveUpcharge: 0,
-                                                    selectedWaterCooler: null,
-                                                    selectedAccessories: [],
-                                                    selectedOtherAccessories: [],
-                                                    internationalShipping: 0,
-                                                    domesticShipping: 0,
-                                                    otherFees: 0,
-                                                    otherFees2: 0,
-                                                    quantity: 1,
-                                                    selectedProvince: '',
-                                                    priceSource: 'tier1',
-                                                    totalCNY: 0,
-                                                    totalUSD: 0,
-                                                    selectedTemplateId: null
-                                                });
-
-                                                // 2. 重置表单 DOM（清空所有选中样式、输入框）
-                                                UIModule._resetFormDOM();
-
-                                                // 3. 刷新下拉框、产品列表等（但不重新绑定事件）
-                                                UIModule.updateSeriesSelect();
-                                                UIModule.initProductOptions();
-                                                UIModule.initOtherAccessoriesDerivedState();
-                                                UIModule.updateSettingsStats();
-                                                UIModule.renderAll();
-
-                                                UIModule.hideLoading();
-                                                NotificationModule.showSuccess('所有数据已恢复为默认值！');
-                                            }, 500);
-                                        } else {
-                                            UIModule.hideLoading();
-                                            NotificationModule.showError('恢复默认数据失败，请刷新页面重试');
-                                        }
-                                    }
-                                } catch (error) {
-                                    console.error('恢复默认数据失败:', error);
-                                    UIModule.hideLoading();
-                                    NotificationModule.showError('恢复默认数据失败: ' + error.message);
-                                }
-                            });
-                        }
-                        
-                        // 点击模态框外部关闭
-                        window.addEventListener('click', (e) => {
-                            try {
-                                const modals = document.querySelectorAll('.modal');
-                                modals.forEach(modal => {
-                                    if (e.target === modal) modal.style.display = 'none';
-                                });
-                            } catch (error) {
-                                console.error('关闭模态框失败:', error);
-                            }
-                        });
-                        
                         // 全局错误处理
                         window.addEventListener('error', (e) => {
                             console.error('未捕获的错误:', e.error);
@@ -4761,6 +4392,8 @@
                 laserTubeUpcharge: 0,
                 platformUpcharge: 0,
                 motorDriveUpcharge: 0,
+                fixedFees: 0,
+                fixedFeeItems: [],
                 accessoriesPrice: 0,
                 waterChillerPrice: 0,
                 otherPartsPrice: 0,
@@ -4809,6 +4442,7 @@
                            this.laserTubeUpcharge +
                            this.platformUpcharge +
                            this.motorDriveUpcharge +
+                           this.fixedFees +
                            this.waterChillerPrice +
                            this.accessoriesPrice +
                            this.otherPartsPrice +
@@ -4843,6 +4477,8 @@
                         otherFee2: this.otherFee2,
                         platformUpcharge: this.platformUpcharge,
                         motorDriveUpcharge: this.motorDriveUpcharge,
+                        fixedFees: this.fixedFees,
+                        fixedFeeItems: this.fixedFeeItems,
                         quantity: this.quantity,
                         province: this.province,
                         subtotal: this.subtotal,
@@ -4875,11 +4511,17 @@
                             this.laserTubeUpcharge = currentQuote.laserTubeUpcharge || 0;
                             this.platformUpcharge = currentQuote.platformUpcharge || 0;
                             this.motorDriveUpcharge = currentQuote.motorDriveUpcharge || 0;
+                            // 固定费用：按 FIXED_FEES 注册表取值（新增费用无需改此处）
+                            const fixedFeeItems = getFixedFeeItems(currentQuote.selectedMachine.series);
+                            this.fixedFeeItems = fixedFeeItems;
+                            this.fixedFees = fixedFeeItems.reduce((sum, item) => sum + item.amount, 0);
                         } else {
                             this.machinePrice = 0;
                             this.laserTubeUpcharge = 0;
                             this.platformUpcharge = 0;
                             this.motorDriveUpcharge = 0;
+                            this.fixedFeeItems = [];
+                            this.fixedFees = 0;
                         }
                         
                         // 水冷机价格
@@ -4975,6 +4617,8 @@
                         otherFee2: 0,
                         platformUpcharge: 0,
                         motorDriveUpcharge: 0,
+                        fixedFees: 0,
+                        fixedFeeItems: [],
                         quantity: 1,
                         province: '',
                         subtotal: 0,
@@ -5143,12 +4787,17 @@
                         let otherFeesPrice = 0;
 
                         // 机器价格（machinePrice 保持为纯机器价，激光管/平台加价单独计入总价）
+                        let fixedFees = 0;
+                        let fixedFeeItems = [];
                         if (quoteData.selectedMachine) {
                             machinePrice = this.getPriceByTier(quoteData.selectedMachine, priceSource);
                             const laserUp = quoteData.laserTubeUpcharge || 0;
                             const platformUp = quoteData.platformUpcharge || 0;
                             const motorDriveUp = quoteData.motorDriveUpcharge || 0;
-                            totalCNY += machinePrice + laserUp + platformUp + motorDriveUp;
+                            // 固定费用：按 FIXED_FEES 注册表取值（新增费用无需改此处）
+                            fixedFeeItems = getFixedFeeItems(quoteData.selectedMachine.series);
+                            fixedFees = fixedFeeItems.reduce((sum, item) => sum + item.amount, 0);
+                            totalCNY += machinePrice + laserUp + platformUp + motorDriveUp + fixedFees;
                         }
 
                         // 水冷机
@@ -5208,6 +4857,8 @@
                             laserTubeUpcharge: this.formatPrice(quoteData.laserTubeUpcharge || 0),
                             platformUpcharge: this.formatPrice(quoteData.platformUpcharge || 0),
                             motorDriveUpcharge: this.formatPrice(quoteData.motorDriveUpcharge || 0),
+                            fixedFees: this.formatPrice(fixedFees),
+                            fixedFeeItems,
                             waterCoolerPrice: this.formatPrice(waterCoolerPrice),
                             accessoriesPrice: this.formatPrice(accessoriesPrice),
                             otherAccessoriesPrice: this.formatPrice(otherAccessoriesPrice),
@@ -5218,6 +4869,7 @@
                                 laserTubeUpcharge: quoteData.laserTubeUpcharge || 0,
                                 platformUpcharge: quoteData.platformUpcharge || 0,
                                 motorDriveUpcharge: quoteData.motorDriveUpcharge || 0,
+                                fixedFees,
                                 waterCoolerPrice,
                                 accessoriesPrice,
                                 otherAccessoriesPrice,
@@ -5253,12 +4905,7 @@
                     selectedModel: '',
                     selectedPower: '',
                     selectedMachine: null,
-                    selectedLaserTubeId: null,
-                    laserTubeUpcharge: 0,
-                    selectedPlatformId: 'honeycomb',
-                    platformUpcharge: 0,
-                    selectedMotorDriveId: null,
-                    motorDriveUpcharge: 0,
+                    ...INITIAL_SELECTION_DEFAULTS,
                     selectedWaterCooler: null,
                     selectedAccessories: [],
                     selectedOtherAccessories: [],
